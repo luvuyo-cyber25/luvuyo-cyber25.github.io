@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud Cybersecurity Operations Environment (in progress) | Luvuyo Gamede</title>
+<meta name="description" content="A cloud security operations lab in Microsoft Azure, still in progress: Microsoft Sentinel and Log Analytics, Suricata IDS and Nessus vulnerability scans.">
+<meta property="og:title" content="Cloud Cybersecurity Operations Environment (in progress) | Luvuyo Gamede">
+<meta property="og:description" content="A cloud SOC lab in Microsoft Azure, still in progress.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f172a'/><text x='50' y='68' font-family='Segoe UI,Arial' font-size='46' font-weight='700' fill='%2338bdf8' text-anchor='middle'>LG</text></svg>">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">LG<span class="dot">.</span></a>
+    <nav aria-label="Sections">
+      <a href="index.html#about">About</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#certificates">Certificates</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="index.html#projects">&larr; All projects</a></p>
+      <p class="eyebrow">Personal project &middot; In progress &middot; Started August 2025</p>
+      <h1>Cloud Cybersecurity Operations Environment</h1>
+      <p class="lede">
+        A security operations lab in Microsoft Azure: Windows and Linux hosts sending their logs into
+        Microsoft Sentinel, an intrusion detection sensor forwarding alerts, and vulnerability scans
+        run against the hosts.
+      </p>
+      <p class="status"><span class="dot-live"></span>Still in progress. The full write-up goes up when the work is finished.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Where it stands</h2>
+      <ul class="plain">
+        <li>Windows 10 and Ubuntu Server 24.04 virtual machines running in Azure, with virtual networks, network security groups and Azure Bastion for secure access.</li>
+        <li>Microsoft Sentinel and Log Analytics collecting Windows Security Events and Linux Syslog through Azure Monitor Agent and data collection rules.</li>
+        <li>Suricata IDS deployed with custom ICMP detection rules, forwarding alerts into Sentinel, with KQL used to investigate authentication events and failed logins.</li>
+        <li>Four Nessus scans run so far: baseline, credentialed, vulnerability-injected and post-remediation, with five high-risk findings identified and prioritised.</li>
+        <li>Remediation tracked in Microsoft Excel: outdated software removed, Windows updates applied, then a closing scan to check the result.</li>
+      </ul>
+      <p class="note-line">This page is a placeholder for the finished project write-up. The detailed version, with screenshots, will replace it.</p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <nav class="next-nav" aria-label="More projects">
+        <a class="next-card" href="index.html#projects">
+          <span class="k">Back to</span>
+          <span class="v">All projects</span>
+        </a>
+        <a class="next-card" href="project-helpdesk.html">
+          <span class="k">Finished project</span>
+          <span class="v">IT Helpdesk &amp; Active Directory Domain Operations &rarr;</span>
+        </a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; <span id="year">2026</span> Luvuyo Gamede &middot; Soweto, Gauteng</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
