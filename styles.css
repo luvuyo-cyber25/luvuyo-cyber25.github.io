@@ -248,6 +248,7 @@ dd { margin: 3px 0 0; font-size: 0.95rem; }
 .project h3 { margin: 0 0 4px; font-size: 1.15rem; }
 .project .meta { margin: 0 0 16px; color: var(--accent-2); font-size: 0.88rem; }
 .project ul { margin: 0; padding-left: 20px; }
+.project-summary { margin: 0; color: #cbd7e8; }
 .project li { margin-bottom: 10px; color: #cbd7e8; }
 .project li:last-child { margin-bottom: 0; }
 .tags {
