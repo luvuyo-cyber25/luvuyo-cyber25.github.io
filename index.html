@@ -8,22 +8,23 @@
 <meta property="og:title" content="Luvuyo Gamede | IT Support &amp; Cloud Security">
 <meta property="og:description" content="Entry-level IT support and cloud security candidate in Soweto, Gauteng. Microsoft Sentinel, Azure, Active Directory, vulnerability management.">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0f14">
 <link rel="stylesheet" href="styles.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f172a'/><text x='50' y='68' font-family='Segoe UI,Arial' font-size='46' font-weight='700' fill='%2338bdf8' text-anchor='middle'>LG</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0f14'/><text x='50' y='68' font-family='monospace' font-size='44' font-weight='700' fill='%236ee7b7' text-anchor='middle'>LG</text></svg>">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="#top">LG<span class="dot">.</span></a>
+    <a class="brand" href="#top">luvuyo<span class="at">@</span>portfolio<span class="caret">$</span></a>
     <nav aria-label="Sections">
+      <a href="#labs">Labs</a>
       <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#business">Business</a>
       <a href="#skills">Skills</a>
       <a href="#certificates">Certificates</a>
       <a href="#education">Education</a>
+      <a href="#business">Business</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -34,7 +35,7 @@
     <div class="wrap">
       <div class="hero-grid">
         <div class="hero-text">
-          <p class="eyebrow">Soweto, Gauteng &middot; Open to Gauteng &amp; remote roles</p>
+          <p class="prompt"><span class="tilde">~ $</span>whoami</p>
           <h1>Luvuyo Gamede</h1>
           <p class="role">IT Support &middot; Helpdesk &middot; Junior SOC &middot; Cloud Security</p>
           <p class="lede">
@@ -65,9 +66,60 @@
     </div>
   </section>
 
+  <section id="labs" class="section">
+    <div class="wrap">
+      <h2><span class="sig">##</span>Labs</h2>
+      <p class="section-note">Three environments I built and documented end to end, each with its write-up and its repository.</p>
+
+      <div class="labs">
+        <article class="lab">
+          <p class="lab-path"><span class="dir">~/labs/</span>it-helpdesk</p>
+          <h3>IT Helpdesk &amp; Active Directory Domain Operations</h3>
+          <p class="meta">Personal project &middot; April 2025 &ndash; January 2026</p>
+          <p class="summary">Built a virtual enterprise environment in VirtualBox with a Windows Server 2016 domain controller and Windows 10 clients to simulate real IT support workflows.</p>
+          <ul class="tags">
+            <li>Active Directory</li><li>Windows Server</li><li>Group Policy</li><li>PDQ Deploy</li><li>RDP</li><li>Ticketing</li>
+          </ul>
+          <p class="links">
+            <a href="project-helpdesk.html">Read the project &rarr;</a>
+            <a href="https://github.com/luvuyo-cyber25/IT-Help-Desk-L2-Home-Lab" rel="noopener" target="_blank">Repository &#8599;</a>
+          </p>
+        </article>
+
+        <article class="lab">
+          <p class="lab-path"><span class="dir">~/labs/</span>security-operations</p>
+          <h3>Security Operations &amp; Vulnerability Management</h3>
+          <p class="meta">Home lab &middot; Wazuh, Snort, Nessus</p>
+          <p class="summary">Wazuh SIEM and Snort IDS collecting and correlating Windows endpoint and network alerts, with file integrity monitoring and attack traffic generated from Kali Linux. Paired with a four-scan Nessus cycle on Windows 10, from baseline and credentialed scans through vulnerability injection to patching and a prioritised risk assessment.</p>
+          <ul class="tags">
+            <li>Wazuh</li><li>Snort</li><li>Kali Linux</li><li>Nessus</li><li>File integrity monitoring</li><li>Risk assessment</li>
+          </ul>
+          <p class="links">
+            <a href="https://github.com/luvuyo-cyber25/SOC-Analyst-Home-Lab" rel="noopener" target="_blank">SOC lab repository &#8599;</a>
+            <a href="https://github.com/luvuyo-cyber25/Vulnerability-Management-And-Risk-Assessment-Lab" rel="noopener" target="_blank">Vulnerability lab repository &#8599;</a>
+          </p>
+        </article>
+
+        <article class="lab">
+          <p class="lab-path"><span class="dir">~/labs/</span>cloud-soc</p>
+          <h3>Cloud Cybersecurity Operations Environment</h3>
+          <p class="meta">Personal project &middot; started August 2025 <span class="badge">In progress</span></p>
+          <p class="summary">Built a cloud-based SOC environment in Microsoft Azure, deploying Windows 10 and Ubuntu Server 24.04 virtual machines with virtual networks, network security groups and Azure Bastion for secure access.</p>
+          <ul class="tags">
+            <li>Microsoft Sentinel</li><li>Azure</li><li>KQL</li><li>Suricata</li><li>Nessus</li><li>Log Analytics</li>
+          </ul>
+          <p class="links">
+            <a href="project-cloud-soc.html">See what&rsquo;s in progress &rarr;</a>
+            <a href="https://github.com/luvuyo-cyber25/Cloud-Cybersecurity-Operations-Environment" rel="noopener" target="_blank">Repository &#8599;</a>
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section id="about" class="section">
     <div class="wrap">
-      <h2>About</h2>
+      <h2><span class="sig">##</span>About</h2>
       <div class="two-col">
         <div>
           <p>
@@ -104,58 +156,9 @@
     </div>
   </section>
 
-  <section id="projects" class="section alt">
+  <section id="skills" class="section">
     <div class="wrap">
-      <h2>Projects</h2>
-      <p class="section-note">Personal projects, built and documented end to end.</p>
-
-      <a class="project project-link" href="project-cloud-soc.html">
-        <header>
-          <h3>Cloud Cybersecurity Operations Environment</h3>
-          <p class="meta">Personal project &middot; started August 2025 <span class="badge">In progress</span></p>
-        </header>
-        <p class="project-summary">Built a cloud-based SOC environment in Microsoft Azure, deploying Windows 10 and Ubuntu Server 24.04 virtual machines with virtual networks, network security groups and Azure Bastion for secure access.</p>
-        <ul class="tags">
-          <li>Microsoft Sentinel</li><li>Azure</li><li>KQL</li><li>Suricata</li><li>Nessus</li><li>Log Analytics</li>
-        </ul>
-        <span class="more">See what&rsquo;s in progress &rarr;</span>
-      </a>
-      <a class="project project-link" href="project-helpdesk.html">
-        <header>
-          <h3>IT Helpdesk &amp; Active Directory Domain Operations</h3>
-          <p class="meta">Personal project &middot; April 2025 &ndash; January 2026</p>
-        </header>
-        <p class="project-summary">Built a virtual enterprise environment in VirtualBox with a Windows Server 2016 domain controller and Windows 10 clients to simulate real IT support workflows.</p>
-        <ul class="tags">
-          <li>Active Directory</li><li>Windows Server</li><li>Group Policy</li><li>PDQ Deploy</li><li>RDP</li><li>Ticketing</li>
-        </ul>
-        <span class="more">Read the full project &rarr;</span>
-      </a>
-    </div>
-  </section>
-
-  <section id="business" class="section">
-    <div class="wrap">
-      <h2>Business</h2>
-      <p class="section-note">What I am building outside of the lab.</p>
-
-      <a class="project project-link" href="https://yeboapply.github.io/" rel="noopener" target="_blank">
-        <header>
-          <h3>Yebo Apply</h3>
-          <p class="meta">Business &middot; built in Soweto <span class="badge">Coming soon</span></p>
-        </header>
-        <p class="project-summary">A CV that reads like you, a cover letter written for each role, and applications sent only inside rules you set. R200 for everything, and nothing is charged until accounts open.</p>
-        <ul class="tags">
-          <li>CV</li><li>Cover letter</li><li>Applications</li><li>PNet</li><li>LinkedIn</li>
-        </ul>
-        <span class="more">Visit yeboapply.github.io &rarr;</span>
-      </a>
-    </div>
-  </section>
-
-  <section id="skills" class="section alt">
-    <div class="wrap">
-      <h2>Skills</h2>
+      <h2><span class="sig">##</span>Skills</h2>
       <div class="grid">
         <div class="card">
           <h3>Security</h3>
@@ -215,7 +218,7 @@
 
   <section id="certificates" class="section">
     <div class="wrap">
-      <h2>Certificates &amp; training</h2>
+      <h2><span class="sig">##</span>Certificates &amp; training</h2>
       <ul class="certs">
         <li>
           <span class="cert-name">Microsoft Azure Fundamentals (AZ-900)</span>
@@ -251,9 +254,9 @@
     </div>
   </section>
 
-  <section id="education" class="section alt">
+  <section id="education" class="section">
     <div class="wrap">
-      <h2>Education</h2>
+      <h2><span class="sig">##</span>Education</h2>
       <div class="card edu">
         <h3>National Senior Certificate (Matric)</h3>
         <p class="meta">Bhukulani Secondary School &middot; January 2018 &ndash; December 2021</p>
@@ -262,9 +265,25 @@
     </div>
   </section>
 
+  <section id="business" class="section">
+    <div class="wrap">
+      <h2><span class="sig">##</span>Business</h2>
+      <p class="section-note">What I am building outside of the lab.</p>
+      <div class="card biz">
+        <h3>Yebo Apply <span class="badge">Coming soon</span></h3>
+        <p class="meta">Business &middot; built in Soweto</p>
+        <p class="summary">A CV that reads like you, a cover letter written for each role, and applications sent only inside rules you set. R200 for everything, and nothing is charged until accounts open.</p>
+        <ul class="tags">
+          <li>CV</li><li>Cover letter</li><li>Applications</li><li>PNet</li><li>LinkedIn</li>
+        </ul>
+        <p class="links"><a href="https://yeboapply.github.io/" rel="noopener" target="_blank">Visit yeboapply.github.io &rarr;</a></p>
+      </div>
+    </div>
+  </section>
+
   <section id="contact" class="section">
     <div class="wrap">
-      <h2>Contact</h2>
+      <h2><span class="sig">##</span>Contact</h2>
       <p class="section-note">Open to IT support, helpdesk, junior SOC and entry-level cloud roles. Available immediately.</p>
       <div class="grid contact-grid">
         <a class="card link-card" href="mailto:gamedewandile3@gmail.com">
