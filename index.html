@@ -8,22 +8,23 @@
 <meta property="og:title" content="Luvuyo Gamede | IT Support &amp; Cloud Security">
 <meta property="og:description" content="Entry-level IT support and cloud security candidate in Soweto, Gauteng. Microsoft Sentinel, Azure, Active Directory, vulnerability management.">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0f14">
 <link rel="stylesheet" href="styles.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f172a'/><text x='50' y='68' font-family='Segoe UI,Arial' font-size='46' font-weight='700' fill='%2338bdf8' text-anchor='middle'>LG</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0f14'/><text x='50' y='68' font-family='monospace' font-size='44' font-weight='700' fill='%237ff0c4' text-anchor='middle'>LG</text></svg>">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="#top">LG<span class="dot">.</span></a>
+    <a class="brand" href="#top">luvuyo<span class="at">@</span>portfolio<span class="caret">$</span></a>
     <nav aria-label="Sections">
+      <a href="#labs">Labs</a>
       <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#business">Business</a>
       <a href="#skills">Skills</a>
       <a href="#certificates">Certificates</a>
       <a href="#education">Education</a>
+      <a href="#business">Business</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -32,44 +33,109 @@
 <main id="main">
   <section class="hero" id="top">
     <div class="wrap">
-      <div class="hero-grid">
-        <div class="hero-text">
-          <p class="eyebrow">Soweto, Gauteng &middot; Open to Gauteng &amp; remote roles</p>
-          <h1>Luvuyo Gamede</h1>
-          <p class="role">IT Support &middot; Helpdesk &middot; Junior SOC &middot; Cloud Security</p>
-          <p class="lede">
-            Entry-level IT and cybersecurity candidate with hands-on experience in helpdesk
-            operations, SOC monitoring and cloud security. I build the environments I learn in:
-            a Microsoft Sentinel SOC in Azure, and a Windows Server / Active Directory helpdesk
-            domain with 75 simulated support tickets.
-          </p>
-          <div class="cta">
-            <a class="btn primary" href="cv.pdf" download>Download my CV (PDF)</a>
-            <a class="btn" href="#contact">Get in touch</a>
+      <div class="term">
+        <div class="term-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="term-path">luvuyo@portfolio: ~</span>
+        </div>
+        <div class="term-body">
+          <div class="term-main">
+            <p class="cmd"><span class="ps">$</span> whoami</p>
+            <h1>Luvuyo Gamede</h1>
+            <p class="cmd"><span class="ps">$</span> cat role.txt</p>
+            <p class="role">IT Support &middot; Helpdesk &middot; Junior SOC &middot; Cloud Security</p>
+          </div>
+          <div class="term-side">
+            <img src="photo-560.jpg"
+                 srcset="photo-360.jpg 360w, photo-560.jpg 560w"
+                 sizes="(max-width: 820px) 150px, 240px"
+                 width="560" height="700"
+                 alt="Portrait of Luvuyo Gamede" decoding="async">
+          </div>
+          <div class="term-rest">
+            <p class="cmd"><span class="ps">$</span> cat summary.txt</p>
+            <p class="lede">
+              Entry-level IT and cybersecurity candidate with hands-on experience in helpdesk
+              operations, SOC monitoring and cloud security. I build the environments I learn in:
+              a Microsoft Sentinel SOC in Azure, and a Windows Server / Active Directory helpdesk
+              domain with 75 simulated support tickets.
+            </p>
+            <div class="cta">
+              <a class="btn primary" href="cv.pdf" download>Download my CV (PDF)</a>
+              <a class="btn" href="#contact">Get in touch</a>
+            </div>
+            <p class="cmd last"><span class="ps">$</span> <span class="cursor" aria-hidden="true"></span></p>
           </div>
         </div>
-        <div class="hero-photo">
-          <img src="photo-560.jpg"
-               srcset="photo-360.jpg 360w, photo-560.jpg 560w"
-               sizes="(max-width: 820px) 170px, 300px"
-               width="560" height="700"
-               alt="Portrait of Luvuyo Gamede" decoding="async">
-        </div>
       </div>
+
       <ul class="facts">
-        <li><span class="k">Available</span><span class="v">Immediately</span></li>
-        <li><span class="k">Based in</span><span class="v">Soweto, Gauteng</span></li>
-        <li><span class="k">Focus</span><span class="v">IT support &amp; cloud security</span></li>
-        <li><span class="k">Drivers licence</span><span class="v">Code C1 (code 10)</span></li>
+        <li><span class="k">available</span><span class="v">Immediately</span></li>
+        <li><span class="k">based_in</span><span class="v">Soweto, Gauteng</span></li>
+        <li><span class="k">focus</span><span class="v">IT support &amp; cloud security</span></li>
+        <li><span class="k">drivers_licence</span><span class="v">Code C1 (code 10)</span></li>
       </ul>
     </div>
   </section>
 
-  <section id="about" class="section">
+  <section id="labs" class="section">
     <div class="wrap">
-      <h2>About</h2>
+      <p class="cmd"><span class="ps">$</span> cd ~/labs</p>
+      <h2><span class="sig">##</span>Labs</h2>
+      <p class="section-note">Three environments I built and documented end to end, each with its write-up and its repository.</p>
+
+      <div class="labs">
+        <article class="lab">
+          <p class="lab-path">~/labs/it-helpdesk/</p>
+          <h3>IT Helpdesk &amp; Active Directory Domain Operations</h3>
+          <p class="meta"><span class="k">type:</span> Home lab <span class="sep">&middot;</span> <span class="k">dates:</span> April 2025 &ndash; January 2026</p>
+          <p class="summary">Built a virtual enterprise environment in VirtualBox with a Windows Server 2016 domain controller and Windows 10 clients to simulate real IT support workflows.</p>
+          <ul class="tags">
+            <li>Active Directory</li><li>Windows Server</li><li>Group Policy</li><li>PDQ Deploy</li><li>RDP</li><li>Ticketing</li>
+          </ul>
+          <p class="links">
+            <a href="project-helpdesk.html">Read the project &rarr;</a>
+            <a href="https://github.com/luvuyo-cyber25/IT-Help-Desk-L2-Home-Lab" rel="noopener" target="_blank">Repository &#8599;</a>
+          </p>
+        </article>
+
+        <article class="lab">
+          <p class="lab-path">~/labs/security-operations/</p>
+          <h3>Security Operations &amp; Vulnerability Management</h3>
+          <p class="meta"><span class="k">type:</span> Home lab <span class="sep">&middot;</span> <span class="k">stack:</span> Wazuh, Snort, Nessus</p>
+          <p class="summary">Wazuh SIEM and Snort IDS collecting and correlating Windows endpoint and network alerts, with file integrity monitoring and attack traffic generated from Kali Linux. Paired with a four-scan Nessus cycle on Windows 10, from baseline and credentialed scans through vulnerability injection to patching and a prioritised risk assessment.</p>
+          <ul class="tags">
+            <li>Wazuh</li><li>Snort</li><li>Kali Linux</li><li>Nessus</li><li>File integrity monitoring</li><li>Risk assessment</li>
+          </ul>
+          <p class="links">
+            <a href="https://github.com/luvuyo-cyber25/SOC-Analyst-Home-Lab" rel="noopener" target="_blank">SOC lab repository &#8599;</a>
+            <a href="https://github.com/luvuyo-cyber25/Vulnerability-Management-And-Risk-Assessment-Lab" rel="noopener" target="_blank">Vulnerability lab repository &#8599;</a>
+          </p>
+        </article>
+
+        <article class="lab">
+          <p class="lab-path">~/labs/cloud-soc/</p>
+          <h3>Cloud Cybersecurity Operations Environment</h3>
+          <p class="meta"><span class="k">type:</span> Home lab <span class="sep">&middot;</span> <span class="k">started:</span> August 2025 <span class="badge">In progress</span></p>
+          <p class="summary">Built a cloud-based SOC environment in Microsoft Azure, deploying Windows 10 and Ubuntu Server 24.04 virtual machines with virtual networks, network security groups and Azure Bastion for secure access.</p>
+          <ul class="tags">
+            <li>Microsoft Sentinel</li><li>Azure</li><li>KQL</li><li>Suricata</li><li>Nessus</li><li>Log Analytics</li>
+          </ul>
+          <p class="links">
+            <a href="project-cloud-soc.html">See what&rsquo;s in progress &rarr;</a>
+            <a href="https://github.com/luvuyo-cyber25/Cloud-Cybersecurity-Operations-Environment" rel="noopener" target="_blank">Repository &#8599;</a>
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section alt">
+    <div class="wrap">
+      <p class="cmd"><span class="ps">$</span> cat ~/about.txt</p>
+      <h2><span class="sig">##</span>About</h2>
       <div class="two-col">
-        <div>
+        <div class="prose">
           <p>
             I am an entry-level IT and cybersecurity candidate based in Soweto. My training
             covers helpdesk operations, security monitoring and vulnerability management, and
@@ -92,7 +158,7 @@
         </div>
         <aside class="card side">
           <h3>Quick facts</h3>
-          <dl>
+          <dl class="manifest">
             <dt>Location</dt><dd>Soweto, Gauteng, South Africa</dd>
             <dt>Availability</dt><dd>Immediately</dd>
             <dt>Preferred work</dt><dd>Full time, Gauteng or remote</dd>
@@ -104,62 +170,14 @@
     </div>
   </section>
 
-  <section id="projects" class="section alt">
+  <section id="skills" class="section">
     <div class="wrap">
-      <h2>Projects</h2>
-      <p class="section-note">Personal projects, built and documented end to end.</p>
-
-      <a class="project project-link" href="project-cloud-soc.html">
-        <header>
-          <h3>Cloud Cybersecurity Operations Environment</h3>
-          <p class="meta">Personal project &middot; started August 2025 <span class="badge">In progress</span></p>
-        </header>
-        <p class="project-summary">Built a cloud-based SOC environment in Microsoft Azure, deploying Windows 10 and Ubuntu Server 24.04 virtual machines with virtual networks, network security groups and Azure Bastion for secure access.</p>
-        <ul class="tags">
-          <li>Microsoft Sentinel</li><li>Azure</li><li>KQL</li><li>Suricata</li><li>Nessus</li><li>Log Analytics</li>
-        </ul>
-        <span class="more">See what&rsquo;s in progress &rarr;</span>
-      </a>
-      <a class="project project-link" href="project-helpdesk.html">
-        <header>
-          <h3>IT Helpdesk &amp; Active Directory Domain Operations</h3>
-          <p class="meta">Personal project &middot; April 2025 &ndash; January 2026</p>
-        </header>
-        <p class="project-summary">Built a virtual enterprise environment in VirtualBox with a Windows Server 2016 domain controller and Windows 10 clients to simulate real IT support workflows.</p>
-        <ul class="tags">
-          <li>Active Directory</li><li>Windows Server</li><li>Group Policy</li><li>PDQ Deploy</li><li>RDP</li><li>Ticketing</li>
-        </ul>
-        <span class="more">Read the full project &rarr;</span>
-      </a>
-    </div>
-  </section>
-
-  <section id="business" class="section">
-    <div class="wrap">
-      <h2>Business</h2>
-      <p class="section-note">What I am building outside of the lab.</p>
-
-      <a class="project project-link" href="https://yeboapply.github.io/" rel="noopener" target="_blank">
-        <header>
-          <h3>Yebo Apply</h3>
-          <p class="meta">Business &middot; built in Soweto <span class="badge">Coming soon</span></p>
-        </header>
-        <p class="project-summary">A CV that reads like you, a cover letter written for each role, and applications sent only inside rules you set. R200 for everything, and nothing is charged until accounts open.</p>
-        <ul class="tags">
-          <li>CV</li><li>Cover letter</li><li>Applications</li><li>PNet</li><li>LinkedIn</li>
-        </ul>
-        <span class="more">Visit yeboapply.github.io &rarr;</span>
-      </a>
-    </div>
-  </section>
-
-  <section id="skills" class="section alt">
-    <div class="wrap">
-      <h2>Skills</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Security</h3>
-          <ul class="plain">
+      <p class="cmd"><span class="ps">$</span> tree ~/skills</p>
+      <h2><span class="sig">##</span>Skills</h2>
+      <div class="tree">
+        <div class="tree-group">
+          <h3 class="tree-dir">Security<span class="slash">/</span></h3>
+          <ul class="tree-items">
             <li>SIEM and security monitoring</li>
             <li>Log analysis, KQL</li>
             <li>Incident response</li>
@@ -171,9 +189,9 @@
             <li>Troubleshooting</li>
           </ul>
         </div>
-        <div class="card">
-          <h3>IT support</h3>
-          <ul class="plain">
+        <div class="tree-group">
+          <h3 class="tree-dir">IT support<span class="slash">/</span></h3>
+          <ul class="tree-items">
             <li>Active Directory</li>
             <li>Group Policy</li>
             <li>Windows Server administration</li>
@@ -184,9 +202,9 @@
             <li>Ticketing systems (Spiceworks)</li>
           </ul>
         </div>
-        <div class="card">
-          <h3>Cloud</h3>
-          <ul class="plain">
+        <div class="tree-group">
+          <h3 class="tree-dir">Cloud<span class="slash">/</span></h3>
+          <ul class="tree-items">
             <li>Microsoft Azure</li>
             <li>Azure Bastion</li>
             <li>Azure Log Analytics</li>
@@ -196,9 +214,9 @@
             <li>Cloud infrastructure</li>
           </ul>
         </div>
-        <div class="card">
-          <h3>Networking &amp; tools</h3>
-          <ul class="plain">
+        <div class="tree-group">
+          <h3 class="tree-dir">Networking &amp; tools<span class="slash">/</span></h3>
+          <ul class="tree-items">
             <li>TCP/IP</li>
             <li>DNS</li>
             <li>Network configuration</li>
@@ -213,58 +231,96 @@
     </div>
   </section>
 
-  <section id="certificates" class="section">
+  <section id="certificates" class="section alt">
     <div class="wrap">
-      <h2>Certificates &amp; training</h2>
+      <p class="cmd"><span class="ps">$</span> cat ~/certificates.txt</p>
+      <h2><span class="sig">##</span>Certificates &amp; training</h2>
       <ul class="certs">
         <li>
-          <span class="cert-name">Microsoft Azure Fundamentals (AZ-900)</span>
-          <span class="cert-issuer">Exam preparation course</span>
-          <span class="cert-date">December 2024</span>
+          <a class="cert-row cert-link" href="https://coursera.org/share/58f2c6c9a9e49247b2ce34989c2ccaa5" rel="noopener" target="_blank">
+            <span class="cert-name">Microsoft Azure Fundamentals (AZ-900)</span>
+            <span class="cert-issuer">Exam preparation course</span>
+            <span class="cert-date">December 2024</span>
+            <span class="cert-cue">verify &#8599;<span class="sr-only"> the AZ-900 exam preparation specialization on Coursera, opens in a new tab</span></span>
+          </a>
         </li>
         <li>
-          <span class="cert-name">Google Cybersecurity Certificate</span>
-          <span class="cert-issuer">Google</span>
-          <span class="cert-date">August 2024</span>
+          <a class="cert-row cert-link" href="https://coursera.org/share/36c0a8f7c6dcfd18e034741f07ebbedb" rel="noopener" target="_blank">
+            <span class="cert-name">Google Cybersecurity Certificate</span>
+            <span class="cert-issuer">Google</span>
+            <span class="cert-date">August 2024</span>
+            <span class="cert-cue">verify &#8599;<span class="sr-only"> on Coursera, opens in a new tab</span></span>
+          </a>
         </li>
         <li>
-          <span class="cert-name">AWS Cloud Practitioner Essentials</span>
-          <span class="cert-issuer">Amazon Web Services</span>
-          <span class="cert-date">August 2024</span>
+          <a class="cert-row cert-link" href="https://coursera.org/share/3682e54022fc86d31859ac8836a39e8f" rel="noopener" target="_blank">
+            <span class="cert-name">AWS Cloud Practitioner Essentials</span>
+            <span class="cert-issuer">Amazon Web Services</span>
+            <span class="cert-date">August 2024</span>
+            <span class="cert-cue">verify &#8599;<span class="sr-only"> the Essentials course on Coursera, opens in a new tab</span></span>
+          </a>
         </li>
         <li>
-          <span class="cert-name">CompTIA A+ Cyber</span>
-          <span class="cert-issuer">Coursework</span>
-          <span class="cert-date">August 2024</span>
+          <a class="cert-row cert-link" href="https://coursera.org/share/58fc63fdbeb3f81bd932384c765a300b" rel="noopener" target="_blank">
+            <span class="cert-name">CompTIA A+ Cyber</span>
+            <span class="cert-issuer">Coursework</span>
+            <span class="cert-date">August 2024</span>
+            <span class="cert-cue">verify &#8599;<span class="sr-only"> the course record on Coursera, opens in a new tab</span></span>
+          </a>
         </li>
         <li>
-          <span class="cert-name">CompTIA A+ Network</span>
-          <span class="cert-issuer">Coursework</span>
-          <span class="cert-date">July 2024</span>
+          <a class="cert-row cert-link" href="https://coursera.org/share/391772069525a2e1f499af5bd3bd346f" rel="noopener" target="_blank">
+            <span class="cert-name">CompTIA A+ Network</span>
+            <span class="cert-issuer">Coursework</span>
+            <span class="cert-date">July 2024</span>
+            <span class="cert-cue">verify &#8599;<span class="sr-only"> the course record on Coursera, opens in a new tab</span></span>
+          </a>
         </li>
         <li>
-          <span class="cert-name">Google IT Support Certificate</span>
-          <span class="cert-issuer">Google</span>
-          <span class="cert-date">July 2024</span>
+          <a class="cert-row cert-link" href="https://coursera.org/share/f3ec5bb508ff6e077c096df631b77800" rel="noopener" target="_blank">
+            <span class="cert-name">Google IT Support Certificate</span>
+            <span class="cert-issuer">Google</span>
+            <span class="cert-date">July 2024</span>
+            <span class="cert-cue">verify &#8599;<span class="sr-only"> on Coursera, opens in a new tab</span></span>
+          </a>
         </li>
       </ul>
     </div>
   </section>
 
-  <section id="education" class="section alt">
+  <section id="education" class="section">
     <div class="wrap">
-      <h2>Education</h2>
+      <p class="cmd"><span class="ps">$</span> cat ~/education.txt</p>
+      <h2><span class="sig">##</span>Education</h2>
       <div class="card edu">
         <h3>National Senior Certificate (Matric)</h3>
-        <p class="meta">Bhukulani Secondary School &middot; January 2018 &ndash; December 2021</p>
+        <p class="meta">Bhukulani Secondary School <span class="sep">&middot;</span> January 2018 &ndash; December 2021</p>
         <p>Bachelor's pass.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="business" class="section alt">
+    <div class="wrap">
+      <p class="cmd"><span class="ps">$</span> ls ~/business</p>
+      <h2><span class="sig">##</span>Business</h2>
+      <p class="section-note">What I am building outside of the lab.</p>
+      <div class="card biz">
+        <h3>Yebo Apply <span class="badge">Coming soon</span></h3>
+        <p class="meta">Business <span class="sep">&middot;</span> built in Soweto</p>
+        <p class="summary">A CV that reads like you, a cover letter written for each role, and applications sent only inside rules you set. R200 for everything, and nothing is charged until accounts open.</p>
+        <ul class="tags">
+          <li>CV</li><li>Cover letter</li><li>Applications</li><li>PNet</li><li>LinkedIn</li>
+        </ul>
+        <p class="links"><a href="https://yeboapply.github.io/" rel="noopener" target="_blank">Visit yeboapply.github.io &rarr;</a></p>
       </div>
     </div>
   </section>
 
   <section id="contact" class="section">
     <div class="wrap">
-      <h2>Contact</h2>
+      <p class="cmd"><span class="ps">$</span> contact --open</p>
+      <h2><span class="sig">##</span>Contact</h2>
       <p class="section-note">Open to IT support, helpdesk, junior SOC and entry-level cloud roles. Available immediately.</p>
       <div class="grid contact-grid">
         <a class="card link-card" href="mailto:gamedewandile3@gmail.com">
@@ -279,10 +335,6 @@
           <span class="k">LinkedIn</span>
           <span class="v">linkedin.com/in/luvuyo-gamede25</span>
         </a>
-        <a class="card link-card" href="https://github.com/luvuyo-cyber25" rel="me noopener" target="_blank">
-          <span class="k">GitHub</span>
-          <span class="v">github.com/luvuyo-cyber25</span>
-        </a>
       </div>
       <p class="cta bottom"><a class="btn primary" href="cv.pdf" download>Download my CV (PDF)</a></p>
     </div>
@@ -291,12 +343,9 @@
 
 <footer>
   <div class="wrap">
-    <p>&copy; <span id="year">2026</span> Luvuyo Gamede &middot; Soweto, Gauteng</p>
+    <p class="rule" aria-hidden="true">----------------------------------------</p>
+    <p>&copy; 2026 Luvuyo Gamede &middot; Soweto, Gauteng</p>
   </div>
 </footer>
-
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-</script>
 </body>
 </html>
