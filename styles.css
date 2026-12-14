@@ -528,7 +528,7 @@ figure.shot figcaption { padding: 10px 14px; font-size: 0.85rem; color: var(--mu
     scrollbar-width: none;
   }
   .nav nav::-webkit-scrollbar { display: none; }
-  .nav nav a { padding: 6px 7px; font-size: 0.8rem; white-space: nowrap; }
+  .nav nav a { padding: 6px 4px; font-size: 0.76rem; white-space: nowrap; }
   .facts { gap: 10px; }
   .facts li { padding: 11px 13px; }
   .project { padding: 18px; }
@@ -536,8 +536,13 @@ figure.shot figcaption { padding: 10px 14px; font-size: 0.85rem; color: var(--mu
   .cta .btn { flex: 1 1 auto; text-align: center; }
 }
 
+@media (max-width: 420px) {
+  .nav .brand { display: none; }
+  .nav nav { width: 100%; justify-content: space-between; gap: 0; }
+}
+
 @media (max-width: 360px) {
-  .nav nav a { font-size: 0.74rem; padding: 6px 5px; }
+  .nav nav a { font-size: 0.72rem; padding: 6px 3px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
