@@ -178,7 +178,7 @@ h1 {
 .facts .k {
   display: block;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--muted);
@@ -262,7 +262,7 @@ h1 {
   border: 1px solid rgba(110, 231, 183, 0.4);
   color: var(--accent);
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   vertical-align: middle;
@@ -294,7 +294,7 @@ h1 {
 dl { margin: 0; }
 dt {
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--muted);
@@ -370,7 +370,7 @@ ul.plain li::before {
 .link-card .k {
   display: block;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--muted);
@@ -476,7 +476,7 @@ figure.shot figcaption {
 .next-card .k {
   display: block;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--muted);
@@ -536,4 +536,4 @@ figure.shot figcaption {
   .hero-photo { display: none; }
   body { background: #fff; color: #111; }
   .lab, .card, .certs li, .facts li { border-color: #ccc; background: #fff; }
-}
+  }
