@@ -174,56 +174,81 @@
     <div class="wrap">
       <p class="cmd"><span class="ps">$</span> tree ~/skills</p>
       <h2><span class="sig">##</span>Skills</h2>
+      <p class="section-note">Everything below I used hands-on while building the three labs above, from the Windows domain side through to the SOC and the Azure environment.</p>
       <div class="tree">
         <div class="tree-group">
-          <h3 class="tree-dir">Security<span class="slash">/</span></h3>
+          <h3 class="tree-dir">Security operations<span class="slash">/</span></h3>
           <ul class="tree-items">
-            <li>SIEM and security monitoring</li>
-            <li>Log analysis, KQL</li>
+            <li>SIEM and security monitoring (Wazuh, Microsoft Sentinel)</li>
+            <li>Log analysis and KQL</li>
+            <li>Windows security events (4624, 4625)</li>
+            <li>Alert triage and threat hunting</li>
+            <li>IDS rules (Snort, Suricata)</li>
+            <li>File integrity monitoring</li>
             <li>Incident response</li>
-            <li>Threat detection</li>
-            <li>IDS</li>
-            <li>Vulnerability management</li>
-            <li>Risk assessment</li>
-            <li>Patch management</li>
-            <li>Troubleshooting</li>
+            <li>GeoIP enrichment and Sentinel workbooks</li>
+          </ul>
+        </div>
+        <div class="tree-group">
+          <h3 class="tree-dir">Vulnerability management<span class="slash">/</span></h3>
+          <ul class="tree-items">
+            <li>Nessus scans: basic, credentialed, post-remediation</li>
+            <li>System hardening (firewall, UAC, registry, services)</li>
+            <li>Patch management and Windows Update</li>
+            <li>Vulnerability injection and re-scanning</li>
+            <li>Risk scoring and top-five assessment</li>
+            <li>Risk reporting in Excel</li>
           </ul>
         </div>
         <div class="tree-group">
           <h3 class="tree-dir">IT support<span class="slash">/</span></h3>
           <ul class="tree-items">
-            <li>Active Directory</li>
-            <li>Group Policy</li>
+            <li>Active Directory (AD DS, ADUC, OU design)</li>
+            <li>Group Policy (GPMC)</li>
+            <li>User account lifecycle and lockouts</li>
+            <li>Delegation of control and least privilege</li>
             <li>Windows Server administration</li>
-            <li>Windows 10 clients</li>
-            <li>Linux</li>
-            <li>Command line (CMD)</li>
-            <li>PDQ Deploy and Inventory</li>
-            <li>Ticketing systems (Spiceworks)</li>
+            <li>Windows 10 clients and domain join</li>
+            <li>File shares, NTFS permissions and home drives</li>
+            <li>Print server and published printers</li>
+            <li>Remote support: RDP, Quick Assist, admin shares</li>
+            <li>Ticketing (Spiceworks)</li>
+            <li>Endpoint management (PDQ Deploy and Inventory)</li>
           </ul>
         </div>
         <div class="tree-group">
           <h3 class="tree-dir">Cloud<span class="slash">/</span></h3>
           <ul class="tree-items">
-            <li>Microsoft Azure</li>
-            <li>Azure Bastion</li>
-            <li>Azure Log Analytics</li>
-            <li>Network security groups</li>
-            <li>Virtualisation</li>
-            <li>SSH</li>
-            <li>Cloud infrastructure</li>
+            <li>Microsoft Azure (virtual machines, virtual networks, NSGs)</li>
+            <li>Azure Bastion and SSH key access</li>
+            <li>Log Analytics workspace</li>
+            <li>Microsoft Sentinel (content hub, connectors, data collection rules)</li>
+            <li>Azure Monitor Agent</li>
+            <li>Syslog forwarding with rsyslog</li>
+            <li>Cloud infrastructure and virtualisation</li>
           </ul>
         </div>
         <div class="tree-group">
-          <h3 class="tree-dir">Networking &amp; tools<span class="slash">/</span></h3>
+          <h3 class="tree-dir">Networking<span class="slash">/</span></h3>
           <ul class="tree-items">
-            <li>TCP/IP</li>
+            <li>TCP/IP and static IP addressing</li>
             <li>DNS</li>
-            <li>Network configuration</li>
-            <li>Network traffic analysis</li>
+            <li>DHCP scopes</li>
+            <li>Host-only and internal virtual networks</li>
+            <li>Network scanning (Nmap, ping sweeps)</li>
+            <li>Traffic and log analysis (eve.json, jq)</li>
             <li>Windows Firewall</li>
-            <li>Nessus, Suricata, VirtualBox</li>
-            <li>RDP, Quick Assist, Server Manager</li>
+          </ul>
+        </div>
+        <div class="tree-group">
+          <h3 class="tree-dir">Scripting &amp; tools<span class="slash">/</span></h3>
+          <ul class="tree-items">
+            <li>PowerShell scripting (New-ADUser bulk provisioning)</li>
+            <li>Automating user creation at scale</li>
+            <li>Linux administration (Ubuntu Server, systemctl)</li>
+            <li>Command line (CMD, gpresult, net use)</li>
+            <li>VirtualBox</li>
+            <li>Git and GitHub</li>
             <li>Microsoft Excel</li>
           </ul>
         </div>
