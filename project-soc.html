@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOC Analyst Home Lab: Wazuh SIEM, Snort IDS &amp; Endpoint Monitoring | Luvuyo Gamede</title>
+<meta name="description" content="A SOC analyst home lab in VirtualBox: a Wazuh SIEM and dashboard on Ubuntu Server, a Windows 10 endpoint enrolled as an agent with file integrity monitoring, Snort IDS on the lab segment, and attack traffic generated from Kali Linux.">
+<meta property="og:title" content="SOC Analyst Home Lab: Wazuh SIEM, Snort IDS &amp; Endpoint Monitoring | Luvuyo Gamede">
+<meta property="og:description" content="Wazuh SIEM, Snort IDS, file integrity monitoring and attack traffic from Kali Linux in a VirtualBox SOC lab.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#0b0f14">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0f14'/><text x='50' y='68' font-family='monospace' font-size='44' font-weight='700' fill='%236ee7b7' text-anchor='middle'>LG</text></svg>">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">luvuyo<span class="at">@</span>portfolio<span class="caret">$</span></a>
+    <nav aria-label="Sections">
+      <a href="index.html#labs">Labs</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#certificates">Certificates</a>
+      <a href="index.html#education">Education</a>
+      <a href="index.html#business">Business</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="index.html#labs">&larr; All projects</a></p>
+      <p class="eyebrow">Home lab &middot; November 2025</p>
+      <h1>SOC Analyst Home Lab: Wazuh SIEM, Snort IDS &amp; Endpoint Monitoring</h1>
+      <p class="lede">
+        A working Security Operations Center built inside VirtualBox: a Wazuh manager and dashboard on
+        an Ubuntu Server, a Windows 10 endpoint enrolled as a Wazuh agent with file integrity
+        monitoring, Snort as a network IDS on the same Ubuntu box, and attack traffic generated from a
+        Kali Linux VM to see what actually landed in the SIEM.
+      </p>
+      <ul class="tags">
+        <li>Wazuh</li><li>Snort</li><li>XDR</li><li>File integrity monitoring</li><li>Kali Linux</li><li>Log analysis</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2><span class="sig">##</span>The lab</h2>
+      <p>
+        This lab is a working Security Operations Center built inside VirtualBox. I deployed a Wazuh
+        manager and dashboard on an Ubuntu Server, enrolled a Windows 10 endpoint as a Wazuh agent,
+        enabled File Integrity Monitoring on a test directory, installed Snort as a network IDS on the
+        same Ubuntu box, and generated attack traffic from a Kali Linux VM to see what actually landed
+        in the SIEM.
+      </p>
+      <p>
+        The point was not to click through a tutorial. I wanted to see the full path a security event
+        takes: something happens on an endpoint or on the wire, the telemetry is collected, a rule
+        fires, and an alert shows up in a dashboard where I can pivot into the raw log and work out
+        whether it matters. That is the day-to-day loop of a SOC Analyst L1 role, and this lab is me
+        doing it end to end with real tools.
+      </p>
+      <p>
+        The environment was built on 13 and 14 November 2025. The screenshots below are from that build.
+      </p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <h2><span class="sig">##</span>Lab architecture</h2>
+      <p>Four machines on a VirtualBox host-only network, <code>192.168.18.0/24</code>.</p>
+      <ul class="tool-list">
+        <li>
+          <strong>Ubuntu Server (mawanza-VirtualBox)</strong>
+          <span>Wazuh manager, indexer and dashboard, plus the Snort IDS sensor. Interface <code>enp0s3</code>, <code>192.168.18.61</code></span>
+        </li>
+        <li>
+          <strong>Windows 10 endpoint</strong>
+          <span>Wazuh agent, log source and FIM target. Enrolled as <code>Windowshost</code> (agent 001), reporting later as <code>Luvuyo</code> (agent 006)</span>
+        </li>
+        <li>
+          <strong>Kali Linux</strong>
+          <span>Attacker box, generating scan and probe traffic. Same host-only subnet</span>
+        </li>
+        <li>
+          <strong>VirtualBox host</strong>
+          <span>Hypervisor. Isolated host-only adapter, with no bridged access to the real network</span>
+        </li>
+      </ul>
+      <p>How the pieces connect:</p>
+      <ul class="tree-items">
+        <li>The Wazuh agent on Windows talks to the manager on port 1514/TCP and ships Windows event logs plus syscheck (FIM) events. The agent's <code>ossec.conf</code> decides what is collected.</li>
+        <li>The Wazuh manager decodes those events, runs them against the rule set, and writes alerts to the indexer.</li>
+        <li>The Wazuh indexer stores the alerts, and the Wazuh dashboard on port 443 is where I query them, with the File Integrity Monitoring and Threat Hunting views doing most of the work.</li>
+        <li>Snort sits on the Ubuntu box's <code>enp0s3</code> interface, inspects traffic on the host-only segment, and writes alerts to the console and to syslog, so the manager can pick them up.</li>
+        <li>Kali is the source of the noise: scans and probes aimed at the segment, which is what makes Snort and the Wazuh rules fire.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2><span class="sig">##</span>The build</h2>
+      <ol class="steps">
+        <li>
+          <h3>Wazuh manager deployment</h3>
+          <p>Installed the Wazuh all-in-one stack on Ubuntu Server with the official install script. The
+          installer pulled and configured all four components in order: the indexer, the manager,
+          Filebeat and the dashboard.</p>
+          <pre style="margin:0 0 16px; padding:12px 14px; border:1px solid var(--line); border-radius:6px; background:var(--panel); white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; line-height:1.6;">curl -sO https://packages.wazuh.com/4.x/wazuh-install.sh
+sudo bash wazuh-install.sh -a</pre>
+          <p>The install log shows the certificates generated for the indexer, the manager and the
+          dashboard, then each service starting in turn: <code>wazuh-indexer</code> with the cluster
+          security settings initialised and the cluster started, <code>wazuh-manager</code> finishing
+          with its service started, <code>filebeat</code> installed with <code>filebeat.yml</code>
+          updated with the indexer credentials, and <code>wazuh-dashboard</code> initialised and
+          reachable on port 443.</p>
+          <figure class="shot">
+            <img src="Manager_Setup.png" width="1920" height="1080" alt="End of the Wazuh all-in-one install on Ubuntu Server, with the indexer, manager, Filebeat and dashboard all started" loading="lazy">
+            <figcaption>End of the all-in-one install on Ubuntu Server: indexer, manager, Filebeat and dashboard all started, with the dashboard URL and the generated admin credentials printed at the bottom.</figcaption>
+          </figure>
+          <p>Everything was managed with <code>systemctl</code>, and configuration edits were made
+          directly in <code>/var/ossec/etc/ossec.conf</code> on the manager and
+          <code>C:\Program Files (x86)\ossec-agent\ossec.conf</code> on the Windows side.</p>
+        </li>
+        <li>
+          <h3>Windows endpoint enrolment</h3>
+          <p>Enrolled the Windows 10 VM as an agent using <code>manage_agents</code> on the manager,
+          which produced the agent ID and the shared authentication key.</p>
+          <pre style="margin:0 0 16px; padding:12px 14px; border:1px solid var(--line); border-radius:6px; background:var(--panel); white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; line-height:1.6;">(A)dd an agent (A).
+Please provide the following:
+ * A name for the new agent: Windowshost
+ * The IP Address of the new agent: 192.168.18.x
+Confirm adding it?(y/n): y
+Agent added with ID 001.</pre>
+          <p>I then pulled the key back out with the extract option and pasted it into the Wazuh Agent
+          Manager GUI on Windows, together with the manager IP. The agent service reported Running
+          against the manager and started forwarding events.</p>
+          <figure class="shot">
+            <img src="Windows_Agent_Key.png" width="1920" height="1080" alt="manage_agents adding the Windowshost agent and extracting its key, next to the Windows agent GUI with the manager IP and key filled in" loading="lazy">
+            <figcaption>Left: <code>manage_agents</code> on the manager adding <code>Windowshost</code> and extracting the key for agent 001. Right: the Windows agent GUI with the manager IP and authentication key filled in, status Running.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <h3>File integrity monitoring</h3>
+          <p>With the agent connected, the next step was making it watch something worth watching. I
+          added a realtime syscheck entry to the agent's <code>ossec.conf</code>, pointing at
+          <code>C:\Users\gamed\Downloads\WAZUH-TEST</code> on the Windows box, alongside the default
+          Windows directory and registry monitoring blocks that ship with the agent.</p>
+          <figure class="shot">
+            <img src="Agent_Config_Update.png" width="1920" height="1080" alt="The agent ossec.conf on Windows with the realtime file integrity monitoring entry added" loading="lazy">
+            <figcaption>The agent <code>ossec.conf</code> on Windows, with the realtime FIM entry for the test folder added under the existing syscheck directory and registry blocks.</figcaption>
+          </figure>
+          <p><code>realtime="yes"</code> means the agent watches the folder through the Windows file
+          system notifications instead of waiting for the next scheduled scan, so a change shows up
+          within seconds. The default ignore list was left in place so that <code>.log</code>,
+          <code>.htm</code>, <code>.jpg</code>, <code>.png</code>, <code>.chm</code> and
+          <code>.pnf</code> files do not create noise.</p>
+          <p>I restarted the agent, created a file in the watched folder, and the alert arrived. In the
+          Wazuh dashboard, filtering File Integrity Monitoring on <code>rule.groups: syscheck</code> and
+          opening the document showed the decoded alert: decoder <code>syscheck_new_entry</code>, rule
+          description File added to the system, and the full log line naming the file and the mode.</p>
+          <pre style="margin:0 0 16px; padding:12px 14px; border:1px solid var(--line); border-radius:6px; background:var(--panel); white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; line-height:1.6;">File 'c:\users\gamed\downloads\wazuh-test\test 1.txt' added
+Mode: realtime</pre>
+          <figure class="shot">
+            <img src="FIM_Alert.png" width="1920" height="1080" alt="Wazuh dashboard File Integrity Monitoring view and the decoded file added alert" loading="lazy">
+            <figcaption>File Integrity Monitoring in the dashboard with the syscheck filter applied, and the document behind the alert: agent <code>Luvuyo</code>, decoder <code>syscheck_new_entry</code>, rule File added to the system, mode realtime.</figcaption>
+          </figure>
+          <p>That is the whole FIM chain proven end to end: a file appears on the endpoint, the agent
+          sees it in realtime, the manager decodes it, a rule fires, and the analyst can read the raw
+          evidence behind the alert.</p>
+        </li>
+        <li>
+          <h3>Snort IDS</h3>
+          <p>Snort went on the same Ubuntu Server so it could see the lab segment on
+          <code>enp0s3</code>.</p>
+          <pre style="margin:0 0 16px; padding:12px 14px; border:1px solid var(--line); border-radius:6px; background:var(--panel); white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; line-height:1.6;">sudo apt install snort -y</pre>
+          <p>The package pulled in <code>snort-common</code>, <code>snort-rules-default</code>,
+          <code>libdaq</code>, <code>libdumbnet</code> and the rest of the dependencies. On install,
+          Snort reported that no interface was configured and fell back to <code>enp0s3</code>, which is
+          the interface I wanted anyway.</p>
+          <p>The default rule set is thin, so I downloaded the Snort 3 community rules and dropped them
+          into <code>/etc/snort/rules</code>:</p>
+          <pre style="margin:0 0 16px; padding:12px 14px; border:1px solid var(--line); border-radius:6px; background:var(--panel); white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; line-height:1.6;">sudo wget https://www.snort.org/downloads/community/snort3-community-rules.tar.gz
+sudo tar -xvf snort3-community-rules.tar.gz -C /etc/snort/rules/</pre>
+          <p>That extracts <code>snort3-community-rules.rules</code> along with the VRT license, authors
+          file and <code>sid-msg.map</code>.</p>
+          <figure class="shot">
+            <img src="IDS_Setup.png" width="1920" height="1080" alt="Snort installing from apt and the community rules extracted into /etc/snort/rules" loading="lazy">
+            <figcaption>Snort installing from apt with the default interface resolving to <code>enp0s3</code>, then the community rule tarball downloaded from snort.org and extracted into <code>/etc/snort/rules/</code>.</figcaption>
+          </figure>
+          <p>Ran the sensor in console mode against the live interface so I could watch alerts as they
+          were generated:</p>
+          <pre style="margin:0 0 16px; padding:12px 14px; border:1px solid var(--line); border-radius:6px; background:var(--panel); white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; line-height:1.6;">sudo snort -A console -q -c /etc/snort/snort.conf -i enp0s3</pre>
+        </li>
+        <li>
+          <h3>Attack simulation from Kali</h3>
+          <p>With the sensor live, I generated traffic from the Kali VM against the lab segment: ping
+          sweeps to find live hosts, Nmap scans against the Windows and Ubuntu machines, and general
+          probe traffic. That is the same reconnaissance phase a real intrusion starts with, and it is
+          what a network IDS is supposed to catch.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <h2><span class="sig">##</span>Snort alerts</h2>
+      <p>The Snort console filled up quickly. What it caught, with the rule and classification for
+      each:</p>
+      <ul class="tool-list">
+        <li><strong>1:527:8 BAD-TRAFFIC same SRC/DST</strong><span>Potentially Bad Traffic &middot; priority 2</span></li>
+        <li><strong>1:524:8 BAD-TRAFFIC tcp port 0 traffic</strong><span>Misc activity &middot; priority 3</span></li>
+        <li><strong>1:503:7 MISC Source Port 20 to &lt;1024</strong><span>Potentially Bad Traffic &middot; priority 2</span></li>
+        <li><strong>1:504:7 MISC source port 53 to &lt;1024</strong><span>Potentially Bad Traffic &middot; priority 2</span></li>
+        <li><strong>1:1421:11 SNMP AgentX/tcp request</strong><span>Attempted Information Leak &middot; priority 2</span></li>
+        <li><strong>1:1420:11 SNMP trap tcp</strong><span>Attempted Information Leak &middot; priority 2</span></li>
+        <li><strong>1:1418:11 SNMP request tcp</strong><span>Attempted Information Leak &middot; priority 2</span></li>
+      </ul>
+      <figure class="shot">
+        <img src="Snort_Alerts.png" width="1920" height="1080" alt="Snort console alerts from the Kali scan and probe traffic between the lab hosts" loading="lazy">
+        <figcaption>Snort in console mode on <code>enp0s3</code>, firing on the scan and probe traffic between the lab hosts: BAD-TRAFFIC same SRC/DST, port 0 traffic, low source ports and the SNMP request and trap rules.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2><span class="sig">##</span>What Wazuh recorded</h2>
+      <p>The Threat Hunting view over the same window shows the endpoint and server side of the same
+      activity. Filtering on <code>manager.name: mawanza-VirtualBox</code> gave 26 hits between 14:20
+      and 15:20 on 14 November, and the rule list reads like a small incident timeline rather than a
+      single alert:</p>
+      <ul class="tool-list">
+        <li><strong>533</strong><span>Listened ports status (netstat) changed (new port opened or closed) &middot; level 7 &middot; mawanza-VirtualBox</span></li>
+        <li><strong>60106</strong><span>Windows Logon Success &middot; level 3 &middot; Luvuyo</span></li>
+        <li><strong>60642</strong><span>Software protection service scheduled successfully &middot; level 3 &middot; Luvuyo</span></li>
+        <li><strong>5402</strong><span>Successful sudo to ROOT executed &middot; level 3 &middot; mawanza-VirtualBox</span></li>
+        <li><strong>5501</strong><span>PAM: Login session opened &middot; level 3 &middot; mawanza-VirtualBox</span></li>
+        <li><strong>5502</strong><span>PAM: Login session closed &middot; level 3 &middot; mawanza-VirtualBox</span></li>
+        <li><strong>52002</strong><span>Apparmor DENIED &middot; level 3 &middot; mawanza-VirtualBox</span></li>
+      </ul>
+      <figure class="shot">
+        <img src="Correlated_Attacks_1.png" width="1920" height="1080" alt="Wazuh Threat Hunting timeline showing 26 hits across the test hour" loading="lazy">
+        <figcaption>Threat Hunting in the Wazuh dashboard, filtered to the manager: 26 hits across the hour, with the per-minute timeline showing the bursts where the scans and the follow-on activity landed.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="Correlated_Attacks_2.png" width="1920" height="1080" alt="The same result set listed rule by rule, Windows endpoint and Linux manager events together" loading="lazy">
+        <figcaption>The same result set in detail. Windows logon and service events from the <code>Luvuyo</code> endpoint sit next to Linux manager events: netstat port changes, sudo to root, PAM session open and close, and AppArmor denials.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <h2><span class="sig">##</span>What I took from this</h2>
+      <p>A single alert tells you very little. Rule 533 on its own is a port list changing; the same
+      hit next to an AppArmor denial, a sudo session and a burst of IDS alerts inside the same few
+      minutes is a story. Reading the events together, in time order, is the skill.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2><span class="sig">##</span>Skills demonstrated</h2>
+      <ul class="tree-items">
+        <li>Wazuh all-in-one deployment: indexer, manager, Filebeat and dashboard on Ubuntu Server</li>
+        <li>Agent enrolment and key management with <code>manage_agents</code></li>
+        <li>Endpoint telemetry configuration in <code>ossec.conf</code> on Windows</li>
+        <li>File Integrity Monitoring with realtime syscheck and verified alerting</li>
+        <li>Snort installation, community rule management and console alerting</li>
+        <li>Network sensor placement and interface configuration</li>
+        <li>Attack simulation and reconnaissance from Kali Linux, with ping sweeps and Nmap</li>
+        <li>Alert triage in the Wazuh dashboard: filtering, document inspection, reading raw logs</li>
+        <li>Event correlation across endpoint and network telemetry</li>
+        <li>Linux administration: <code>systemctl</code>, package management, config editing, file permissions</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <p>I rebuilt this lab later as a cloud SOC on Microsoft Azure and Microsoft Sentinel, replacing
+      the local Wazuh and Snort stack with Log Analytics, Sentinel, KQL detection and Suricata IDS.</p>
+      <nav class="next-nav" aria-label="More projects">
+        <a class="next-card" href="index.html#labs">
+          <span class="k">Back to</span>
+          <span class="v">All projects</span>
+        </a>
+        <a class="next-card" href="project-cloud-soc.html">
+          <span class="k">Next project</span>
+          <span class="v">Azure Cloud Security Monitoring &rarr;</span>
+        </a>
+      </nav>
+      <p class="repo-link">Full write-up on GitHub: <a href="https://github.com/luvuyo-cyber25/SOC-Analyst-Home-Lab" rel="noopener" target="_blank">SOC-Analyst-Home-Lab</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; <span id="year">2026</span> Luvuyo Gamede &middot; Soweto, Gauteng</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
