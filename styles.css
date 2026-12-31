@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap");
+
 /* luvuyo-cyber25.github.io - terminal theme
    Palette checked for contrast: text 16:1, muted 11:1, accent 13:1 on the darkest surface. */
 
@@ -12,7 +14,7 @@
   --muted: #c4d2de;
   --accent: #7ff0c4;
   --accent-ink: #04140f;
-  --mono: ui-monospace, SFMono-Regular, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --radius: 8px;
   --wrap: 1000px;
 }
