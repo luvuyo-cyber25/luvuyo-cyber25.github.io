@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Font preview: JetBrains Mono | Luvuyo Gamede</title>
+<meta name="description" content="Side by side preview of the Skills section in the site's current monospace stack and in JetBrains Mono.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  .preview-label { margin: 0 0 6px; font-weight: 700; color: var(--accent); }
+  .preview-note { margin: 0 0 26px; max-width: 66ch; color: var(--muted); }
+  .jb { font-family: "JetBrains Mono", monospace; }
+  .preview-rule { border: 0; border-top: 1px solid var(--line); margin: 34px 0; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Preview, not part of the site</p>
+      <h1>Which font should the site use?</h1>
+      <p class="lede">The same Skills section twice, one under the other. Nothing changes between them except the typeface, so you can compare them on your phone.</p>
+      <p class="note-line">JetBrains Mono download: about 31 KB for the font file, plus about 1 KB of compressed CSS. It is fetched once and then cached by the browser. Only the Latin characters are downloaded, not the Cyrillic or Greek ones. If a device already has JetBrains Mono installed, nothing is downloaded at all.</p>
+      <p class="note-line">Worth knowing: the site's current font list already names JetBrains Mono as one of its options, so a phone that has the font installed may show both versions looking the same. On a phone without it, the difference is the whole point of this page.</p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <p class="preview-label">Version 1: the font the site uses today</p>
+      <p class="preview-note">No font is downloaded here. Your phone picks the first monospace font it already has from the site's list, so this is exactly what a visitor sees now.</p>
+
+        <p class="cmd"><span class="ps">$</span> tree ~/skills</p>
+        <h2><span class="sig">##</span>Skills</h2>
+
+        <p class="cmd last"><span class="ps">$</span> cat skills_labs.txt</p>
+        <h3 class="tree-dir">Labs and projects<span class="slash">/</span></h3>
+        <ul class="tags">
+        <li>Active Directory</li><li>DHCP</li><li>DNS</li><li>Oracle VirtualBox</li><li>PowerShell</li><li>Server Administration</li><li>Troubleshooting</li><li>Virtual Networking</li><li>Windows Server 2019</li>
+        </ul>
+
+        <p class="cmd last"><span class="ps">$</span> cat skills_certs.txt</p>
+        <h3 class="tree-dir">Certificates and coursework<span class="slash">/</span></h3>
+
+        <p class="cmd last"><span class="ps">$</span> cat skills_data.txt</p>
+        <h3 class="tree-dir">Data science<span class="slash">/</span></h3>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="preview-label">Version 2: with JetBrains Mono</p>
+      <p class="preview-note">The same words, the same spacing, the same pills, with JetBrains Mono downloaded from Google Fonts and used for everything in this block.</p>
+      <div class="jb">
+
+        <p class="cmd"><span class="ps">$</span> tree ~/skills</p>
+        <h2><span class="sig">##</span>Skills</h2>
+
+        <p class="cmd last"><span class="ps">$</span> cat skills_labs.txt</p>
+        <h3 class="tree-dir">Labs and projects<span class="slash">/</span></h3>
+        <ul class="tags">
+        <li>Active Directory</li><li>DHCP</li><li>DNS</li><li>Oracle VirtualBox</li><li>PowerShell</li><li>Server Administration</li><li>Troubleshooting</li><li>Virtual Networking</li><li>Windows Server 2019</li>
+        </ul>
+
+        <p class="cmd last"><span class="ps">$</span> cat skills_certs.txt</p>
+        <h3 class="tree-dir">Certificates and coursework<span class="slash">/</span></h3>
+
+        <p class="cmd last"><span class="ps">$</span> cat skills_data.txt</p>
+        <h3 class="tree-dir">Data science<span class="slash">/</span></h3>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
