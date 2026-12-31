@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Azure Cloud Security Monitoring | Luvuyo Gamede</title>
-<meta name="description" content="A cloud security monitoring lab in Microsoft Azure: Microsoft Sentinel and Log Analytics, Suricata IDS and Nessus vulnerability scans.">
-<meta property="og:title" content="Azure Cloud Security Monitoring | Luvuyo Gamede">
-<meta property="og:description" content="A cloud security monitoring lab in Microsoft Azure.">
+<title>Azure Cloud Security Monitoring: Sentinel, KQL &amp; Suricata | Luvuyo Gamede</title>
+<meta name="description" content="A cloud security operations lab in Microsoft Azure: Windows and Linux virtual machines, Microsoft Sentinel and Log Analytics collecting security events and Syslog, a GeoIP watchlist and failed logon map, and Suricata IDS with a custom rule.">
+<meta property="og:title" content="Azure Cloud Security Monitoring: Sentinel, KQL &amp; Suricata | Luvuyo Gamede">
+<meta property="og:description" content="Microsoft Sentinel, KQL, GeoIP enrichment and Suricata IDS in an Azure SOC lab.">
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#0b0f14">
 <link rel="stylesheet" href="styles.css">
@@ -19,12 +19,11 @@
   <div class="wrap nav-inner">
     <a class="brand" href="index.html">luvuyo<span class="at">@</span>portfolio<span class="caret">$</span></a>
     <nav aria-label="Sections">
-      <a href="index.html#labs">Labs</a>
       <a href="index.html#about">About</a>
+      <a href="index.html#labs">Labs</a>
       <a href="index.html#skills">Skills</a>
       <a href="index.html#certificates">Certificates</a>
       <a href="index.html#education">Education</a>
-      <a href="index.html#business">Business</a>
       <a href="index.html#contact">Contact</a>
     </nav>
   </div>
@@ -33,47 +32,304 @@
 <main id="main">
   <section class="page-head">
     <div class="wrap">
-      <p class="crumb"><a href="index.html#projects">&larr; All projects</a></p>
+      <p class="crumb"><a href="index.html#labs">&larr; All projects</a></p>
       <p class="eyebrow">Home lab &middot; November 2026 &ndash; December 2026</p>
       <h1>Azure Cloud Security Monitoring</h1>
       <p class="lede">
-        A security operations lab in Microsoft Azure: Windows and Linux hosts sending their logs into
-        Microsoft Sentinel, an intrusion detection sensor forwarding alerts, and vulnerability scans
-        run against the hosts.
+        A security operations lab in Microsoft Azure: a Windows 10 virtual machine generating security
+        events, a Log Analytics workspace and Microsoft Sentinel collecting and querying them, a GeoIP
+        watchlist turning addresses into places, and an Ubuntu Server running Suricata whose alerts are
+        forwarded back into Sentinel as Syslog.
       </p>
-      <p class="status"><span class="dot-live"></span>The write-up is partial for now. The full version, with screenshots, goes up when it is finished.</p>
+      <ul class="tags">
+        <li>Microsoft Sentinel</li><li>Azure</li><li>KQL</li><li>Log Analytics</li><li>Suricata</li><li>Syslog</li><li>GeoIP</li>
+      </ul>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <h2><span class="sig">##</span>Where it stands</h2>
-      <ul class="plain">
-        <li>Windows 10 and Ubuntu Server 24.04 virtual machines running in Azure, with virtual networks, network security groups and Azure Bastion for secure access.</li>
-        <li>Microsoft Sentinel and Log Analytics collecting Windows Security Events and Linux Syslog through Azure Monitor Agent and data collection rules.</li>
-        <li>Suricata IDS deployed with custom ICMP detection rules, forwarding alerts into Sentinel, with KQL used to investigate authentication events and failed logins.</li>
-        <li>Four Nessus scans run so far: baseline, credentialed, vulnerability-injected and post-remediation, with five high-risk findings identified and prioritised.</li>
-        <li>Remediation tracked in Microsoft Excel: outdated software removed, Windows updates applied, then a closing scan to check the result.</li>
-      </ul>
-      <p class="note-line">This page is a partial write-up. The detailed version, with screenshots, will replace it.</p>
+      <h2><span class="sig">##</span>The lab</h2>
+      <p>
+        This is the cloud rebuild of the SOC I first built in VirtualBox with Wazuh and Snort. Instead
+        of a hypervisor on my own machine, everything here runs in Microsoft Azure: two virtual
+        machines, a Log Analytics workspace with Microsoft Sentinel on top of it, and a data path for
+        each of them into the same place.
+      </p>
+      <p>
+        I did it to answer a question the local lab could not. On my own machine I controlled the
+        hypervisor and the network segment, so if an event was missing I knew where to look. In Azure
+        the plumbing has to be right before anything appears in the SIEM at all: the network security
+        group, the Bastion host, the Azure Monitor Agent, the data collection rule, the workspace. Each
+        of those is a place where telemetry quietly stops and the SIEM just looks calm.
+      </p>
+      <p>
+        The build ran through November 2026 and both halves of it work. The screenshots below are from
+        that build, with account details and browser chrome removed. The vulnerability side of my
+        portfolio, four Nessus scans and five prioritised findings, is a separate lab and is written up
+        on the <a href="project-soc.html">SOC analyst home lab</a> page.
+      </p>
     </div>
   </section>
 
   <section class="section alt">
     <div class="wrap">
+      <h2><span class="sig">##</span>Lab architecture</h2>
+      <p>Two virtual machines in one resource group, with the workspace and Sentinel sitting above both.</p>
+      <ul class="tool-list">
+        <li>
+          <strong>Microsoft Azure</strong>
+          <span>Cloud infrastructure, virtual machines and networking. Everything lives inside the resource group <code>RG-SOC lab</code></span>
+        </li>
+        <li>
+          <strong>Windows 10 VM (<code>AetherCore-Inc</code>)</strong>
+          <span>The log source. Windows security events, collected through the Azure Monitor Agent</span>
+        </li>
+        <li>
+          <strong>Ubuntu Server 24.04 (<code>SOC-IDS-Suricata</code>)</strong>
+          <span>Hosts Suricata on <code>eth0</code>, in the same virtual network</span>
+        </li>
+        <li>
+          <strong>Log Analytics Workspace (<code>law-soc-lab-0012</code>)</strong>
+          <span>Centralised log collection. Where the tables live and where I query them with KQL</span>
+        </li>
+        <li>
+          <strong>Microsoft Sentinel</strong>
+          <span>The SIEM on top of the workspace: Content Hub solutions, watchlists, workbooks, investigation</span>
+        </li>
+        <li>
+          <strong>Azure Monitor Agent and data collection rules</strong>
+          <span>The pipe. <code>drc-windows</code> for Windows Security Events, <code>dcr-suricata-syslog</code> for the Linux Syslog stream</span>
+        </li>
+        <li>
+          <strong>Azure Bastion</strong>
+          <span>How I reach both machines, with no public RDP or SSH open on the lab network</span>
+        </li>
+      </ul>
+      <p>How the pieces connect:</p>
+      <ul class="tree-items">
+        <li>The Azure Monitor Agent on <code>AetherCore-Inc</code> reads the Security event log and ships it through <code>drc-windows</code> into the <code>SecurityEvent</code> table.</li>
+        <li>Sentinel is enabled on that same workspace, so every table is queryable from Sentinel and from the workspace Logs blade.</li>
+        <li>Suricata on <code>SOC-IDS-Suricata</code> watches <code>eth0</code> and writes alerts to <code>/var/log/suricata/eve.json</code>. rsyslog reads that file with the <code>imfile</code> module and forwards it to the <code>local6</code> facility, tagged <code>suricata</code>.</li>
+        <li>The agent on the Linux box ships that Syslog stream through <code>dcr-suricata-syslog</code> into the <code>Syslog</code> table, which puts network alerts in the same workspace as the Windows authentication events.</li>
+        <li>The <code>geoip</code> watchlist sits beside both tables, and the workbook joins against it to turn IP addresses into places.</li>
+        <li>Bastion is the only path in: RDP to Windows and SSH to Linux both go through it, not through a public address.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2><span class="sig">##</span>The build</h2>
+      <ol class="steps">
+        <li>
+          <h3>Azure infrastructure and network</h3>
+          <p>I started with the resource group, then the virtual network <code>vnet-soc-vul-lab</code> and
+          its subnets, then the machines themselves. The Windows VM came first because it is the log
+          source everything else depends on.</p>
+          <p>The network security group is where a lab usually gets interesting. <code>AetherCore-Inc-nsg</code>
+          shipped with the default Azure rules, and I added an inbound RDP rule so I could reach the VM
+          while building it. That rule allows 3389 from any source, which is fine for a few hours in a
+          throwaway subscription and is not fine as a resting state. The second screenshot catches the
+          portal deleting it once the build was done, and from that point Bastion was the only way in.</p>
+          <figure class="shot">
+            <img src="cloud-soc-01-resource-group.png" width="1600" height="754" alt="Azure portal showing the RG-SOC lab resource group just after creation, with the deployment notification confirming it" loading="lazy">
+            <figcaption>The resource group <code>RG-SOC lab</code> just after creation, with the portal confirming the deployment. Everything in the lab lives inside it, so taking the lab down means deleting one group.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="cloud-soc-02-nsg-rules.png" width="1600" height="754" alt="Inbound security rules on the AetherCore-Inc network security group, with the RDP rule being deleted" loading="lazy">
+            <figcaption>Inbound rules on <code>AetherCore-Inc-nsg</code>: the RDP rule on 3389 that let me reach the VM during the build, with the portal confirming it was being deleted afterwards. <code>AllowVnetInBound</code> and the Bastion rules stay.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <h3>Getting Windows events into the workspace</h3>
+          <p>Created <code>law-soc-lab-0012</code>, turned Sentinel on for it, then installed the Windows
+          Security Events solution from the Content Hub. That solution is what brings the Windows
+          Security Events via AMA connector with it.</p>
+          <p>The connector on its own collects nothing. It needs a data collection rule, and the rule is
+          where the real decision sits: which machine, and which events. I created <code>DRC-windows</code>,
+          pointed it at <code>aethercore-inc</code>, and selected <code>AllEvents</code>.</p>
+          <p><code>AllEvents</code> is the right choice in a lab where I want to see everything and work
+          out what matters. In a production workspace it is the wrong default: you pay for every event
+          you ingest and the Security log is noisy. Worth saying out loud rather than copying a tutorial.</p>
+          <figure class="shot">
+            <img src="cloud-soc-03-content-hub.png" width="1600" height="754" alt="Microsoft Sentinel Content hub for the law-soc-lab-0012 workspace with the Windows Security Events solution installed" loading="lazy">
+            <figcaption>Content Hub on <code>law-soc-lab-0012</code>: 525 solutions available, one installed, and that one is Windows Security Events, version 3.2.1.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="cloud-soc-04-dcr-windows.png" width="1600" height="754" alt="Create Data Collection Rule review page showing DRC-windows, the aethercore-inc virtual machine and AllEvents selected" loading="lazy">
+            <figcaption>The data collection rule <code>DRC-windows</code> on review: resource <code>aethercore-inc</code>, events <code>AllEvents</code>, validation passed. The connector behind it still reads Disconnected because the rule had not been created yet.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <h3>Reading the events with KQL</h3>
+          <p>With events landing in <code>SecurityEvent</code>, the first query was a projection, to see
+          what a single record actually contains:</p>
+          <pre style="margin:0 0 16px; padding:12px 14px; border:1px solid var(--line); border-radius:6px; background:var(--panel); white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; line-height:1.6;">SecurityEvent
+| project TimeGenerated, Account, Computer, LogonType, IpAddress</pre>
+          <p>The workspace caps a query at 1000 rows and this one hit the cap: the counter reads 865 to
+          869 of 1000 while I was scrolled into the middle of the result. That is one Windows machine in
+          a single day. Every row is the local administrator account, <code>LogonType 3</code>, from the
+          same address. Logon type 3 is a network logon, so this is the machine's own account being used
+          over the network, not somebody at the keyboard.</p>
+          <p>The README version of the query narrows to what an analyst wants first: EventID 4624 with
+          logon type 2, the interactive logons. 4624 is a successful logon and 4625 is a failed one, and
+          that pair is the start of almost every authentication investigation.</p>
+          <pre style="margin:0 0 16px; padding:12px 14px; border:1px solid var(--line); border-radius:6px; background:var(--panel); white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; line-height:1.6;">SecurityEvent
+| where EventID == 4624
+| where AccountType == "User" and LogonType == 2
+| project TimeGenerated, Account, Computer, LogonType, IpAddress</pre>
+          <figure class="shot">
+            <img src="cloud-soc-05-kql-logon-type-3.png" width="1600" height="754" alt="Log Analytics query over SecurityEvent returning logon records with account, computer, logon type and IP address" loading="lazy">
+            <figcaption>The projection query over <code>SecurityEvent</code> in <code>law-soc-lab-0012</code>: account, computer, logon type and source address, with the expanded record underneath showing the same four fields in the raw event.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <h3>GeoIP enrichment and the watchlist</h3>
+          <p>An IP address on its own tells an analyst nothing useful at two in the morning. The watchlist
+          is how Sentinel gets a location onto it. I built <code>geoip</code> from
+          <code>geoip-summarized.csv</code>: 54 thousand rows of network ranges mapped to latitude and
+          longitude, with the search key set to <code>network</code> so lookups match on the range rather
+          than a single address.</p>
+          <p>That gives two ways to use it. In a query, <code>_GetWatchlist("geoip")</code> returns the
+          list itself. In the workbook, <code>ipv4_lookup</code> joins an address to a row in the
+          watchlist, which is what gives the map something to plot.</p>
+          <pre style="margin:0 0 16px; padding:12px 14px; border:1px solid var(--line); border-radius:6px; background:var(--panel); white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; line-height:1.6;">_GetWatchlist("geoip")</pre>
+          <figure class="shot">
+            <img src="cloud-soc-06-geoip-watchlist.png" width="1600" height="754" alt="Microsoft Sentinel watchlist page showing the geoip watchlist with 54 thousand items built from geoip-summarized.csv" loading="lazy">
+            <figcaption>The <code>geoip</code> watchlist: 54 thousand items from <code>geoip-summarized.csv</code>, search key <code>network</code>, upload succeeded.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <h3>Suricata on the Linux sensor</h3>
+          <p>Suricata went onto <code>SOC-IDS-Suricata</code> from the OISF stable repository, with
+          <code>jq</code> alongside it so I could read the JSON log without squinting at one long line.</p>
+          <pre style="margin:0 0 16px; padding:12px 14px; border:1px solid var(--line); border-radius:6px; background:var(--panel); white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; line-height:1.6;">sudo apt update
+sudo apt install suricata jq -y
+sudo suricata-update</pre>
+          <p><code>suricata-update</code> pulls the current rule set, and the interface goes into
+          <code>/etc/suricata/suricata.yaml</code>, <code>eth0</code> here.</p>
+          <p>Then a rule of my own in <code>/etc/suricata/rules/local.rules</code>, so that a specific
+          packet would produce a specific alert and I could follow it the whole way through:</p>
+          <pre style="margin:0 0 16px; padding:12px 14px; border:1px solid var(--line); border-radius:6px; background:var(--panel); white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; line-height:1.6;">alert icmp any any -&gt; any any (msg:"LAB ICMP Ping Detected"; itype:8; sid:1000001; rev:1;)</pre>
+          <p><code>itype:8</code> is an ICMP echo request, and sid 1000001 sits in the local range so it
+          cannot collide with a vendor rule. I validated the configuration with <code>suricata -T</code>
+          before restarting the service, pinged <code>1.1.1.1</code> five times, and watched the alert log.</p>
+          <pre style="margin:0 0 16px; padding:12px 14px; border:1px solid var(--line); border-radius:6px; background:var(--panel); white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; line-height:1.6;">sudo tail -f /var/log/suricata/eve.json | jq 'select(.event_type=="alert")'</pre>
+          <figure class="shot">
+            <img src="cloud-soc-09-eve-json-alert.png" width="1600" height="747" alt="A Suricata alert in the EVE JSON log, filtered with jq, showing the ET HUNTING ZIP file exfiltration signature" loading="lazy">
+            <figcaption>An alert in <code>eve.json</code>, filtered with <code>jq</code>: ET HUNTING ZIP file exfiltration over raw TCP, signature 2035478, on TCP from <code>10.0.0.4</code> to <code>168.63.129.16</code>.</figcaption>
+          </figure>
+          <p>The alert in that screenshot is not my ICMP rule, and that turned out to be the more useful
+          lesson. <code>168.63.129.16</code> is the Azure platform address that serves DHCP, DNS and
+          health probes inside a virtual network, so what fired is ordinary platform traffic that
+          happened to match a hunting signature. Nothing was exfiltrated. Working that out from the log,
+          instead of escalating on the signature name, is most of the job.</p>
+        </li>
+        <li>
+          <h3>Forwarding Suricata into Sentinel</h3>
+          <p>An alert that lives in a file on one VM is not in the SIEM. rsyslog reads <code>eve.json</code>
+          with the <code>imfile</code> module and forwards it to <code>local6</code> at info severity,
+          tagged <code>suricata</code>.</p>
+          <p>On the Azure side that needed the Syslog via AMA connector and a second data collection rule,
+          <code>dcr-suricata-syslog</code>, scoped to <code>SOC-IDS-Suricata</code>, facility
+          <code>Local6</code>, minimum severity Informational. Different machine, different rule, same
+          workspace, which is the point: Windows authentication events and network alerts end up in
+          tables I can query side by side.</p>
+          <p>The check that the whole path worked:</p>
+          <pre style="margin:0 0 16px; padding:12px 14px; border:1px solid var(--line); border-radius:6px; background:var(--panel); white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; line-height:1.6;">Syslog
+| where TimeGenerated &gt; ago(1h)
+| where SyslogMessage contains "suricata"
+| order by TimeGenerated desc</pre>
+          <figure class="shot">
+            <img src="cloud-soc-10-syslog-kql.png" width="1600" height="754" alt="Log Analytics Syslog query returning Suricata records from the SOC-IDS-Suricata machine, facility local6" loading="lazy">
+            <figcaption>Four rows back, all from <code>SOC-IDS-Suricata</code>, facility <code>local6</code>, severity <code>info</code>. The message column carries the raw <code>eve.json</code> line, so the full Suricata alert is searchable in Sentinel.</figcaption>
+          </figure>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <h2><span class="sig">##</span>What Sentinel showed</h2>
+      <p>The workbook is the part that made the data readable. Failed logons, EventID 4625, looked up
+      against the GeoIP watchlist and summarised by address, then plotted:</p>
+      <pre style="margin:0 0 16px; padding:12px 14px; border:1px solid var(--line); border-radius:6px; background:var(--panel); white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; line-height:1.6;">SecurityEvent
+| where EventID == 4625
+| evaluate ipv4_lookup(GeoIPDB_FULL, IpAddress, network)
+| summarize FailedAttempts = count() by IpAddress, latitude, longitude
+| where isnotempty(latitude) and isnotempty(longitude)</pre>
+      <p>Two heavy red bubbles came back, one over North America and one over Europe, with smaller green
+      ones across Central America and South and South East Asia. Hovering the European bubble gives
+      D&uuml;sseldorf, Germany, at 3,1 thousand attempts. That is the shape of the internet hitting a
+      machine with a reachable address: a lot of background noise, concentrated in a few hosting
+      regions.</p>
+      <p>GeoIP is approximate. It resolves where an address block is registered, not where a person is
+      sitting, and VPNs, cloud hosting and mobile networks all break the link between the two. It is
+      investigative context, a question rather than an answer.</p>
+      <figure class="shot">
+        <img src="cloud-soc-07-failed-logon-map.png" width="1600" height="754" alt="Sentinel workbook map plotting failed logon attempts by geolocated IP address, with the largest cluster over Europe" loading="lazy">
+        <figcaption>The workbook map, bubbles sized by failed attempts per address, with the European cluster reading D&uuml;sseldorf, Germany, at 3,1 thousand. Smaller clusters sit over Central America and South and South East Asia.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2><span class="sig">##</span>What I took from this</h2>
+      <p>The honest limitation first. Suricata on <code>SOC-IDS-Suricata</code> only sees traffic that
+      reaches its own interface. Two machines sharing a virtual network does not mean one can inspect
+      the other: without port mirroring or traffic routing between them, most of what the Windows VM
+      sends never crosses the sensor. The Syslog pipeline works, the rules fire and the alerts land in
+      Sentinel, but the sensor's view is its own traffic, not the network's. Fixing that properly means
+      a mirrored or routed segment, and that is the next version of this lab.</p>
+      <p>Second, how much of the work is plumbing rather than detection. The data collection rule, the
+      connector status, the facility name, the rsyslog tag. Get one of them wrong and the SIEM looks
+      calm, which is worse than it looking broken.</p>
+      <p>Third, the value of a rule I wrote myself. The ICMP rule does one thing and does it predictably,
+      so when the alert appeared I knew exactly which packet caused it. Learning a sensor that way beats
+      watching a vendor rule set scroll past.</p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <h2><span class="sig">##</span>Skills demonstrated</h2>
+      <ul class="tree-items">
+        <li>Microsoft Azure infrastructure: resource groups, virtual networks, subnets, network security groups, Azure Bastion</li>
+        <li>Log Analytics workspace setup and Microsoft Sentinel enablement on it</li>
+        <li>Content Hub solution deployment for Windows Security Events</li>
+        <li>Azure Monitor Agent and data collection rule configuration, for both Windows events and Linux Syslog</li>
+        <li>KQL for authentication investigation: projections, filtering on EventID and logon type, ordering by time</li>
+        <li>Sentinel watchlists, GeoIP enrichment with <code>ipv4_lookup</code> and workbook visualisation</li>
+        <li>Ubuntu Server administration: package installation, service management, configuration validation</li>
+        <li>Suricata IDS installation, rule set updates and a custom ICMP detection rule</li>
+        <li>EVE JSON alert analysis with <code>jq</code>, including telling platform traffic from real activity</li>
+        <li>rsyslog <code>imfile</code> forwarding with tags, facilities and severity</li>
+        <li>Log forwarding from a Linux sensor into a cloud SIEM, and verifying the path end to end</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p>This lab replaced the local Wazuh and Snort build with Azure, Sentinel and Suricata. The earlier
+      one, with Wazuh, Snort, file integrity monitoring and attack simulation from Kali Linux, is still
+      written up.</p>
       <nav class="next-nav" aria-label="More projects">
-        <a class="next-card" href="index.html#projects">
+        <a class="next-card" href="index.html#labs">
           <span class="k">Back to</span>
           <span class="v">All projects</span>
         </a>
-        <a class="next-card" href="project-helpdesk.html">
-          <span class="k">Finished project</span>
-          <span class="v">IT Helpdesk &amp; Active Directory Administration &rarr;</span>
+        <a class="next-card" href="project-soc.html">
+          <span class="k">Previous project</span>
+          <span class="v">SOC Analyst Home Lab: Wazuh &amp; Snort &rarr;</span>
         </a>
       </nav>
+      <p class="repo-link">Full write-up on GitHub: <a href="https://github.com/luvuyo-cyber25/Cloud-Cybersecurity-Operations-Environment" rel="noopener" target="_blank">Cloud-Cybersecurity-Operations-Environment</a></p>
     </div>
   </section>
-      <p class="repo-link">Full write-up on GitHub: <a href="https://github.com/luvuyo-cyber25/Cloud-Cybersecurity-Operations-Environment" rel="noopener" target="_blank">Cloud-Cybersecurity-Operations-Environment</a></p>
 </main>
 
 <footer>
