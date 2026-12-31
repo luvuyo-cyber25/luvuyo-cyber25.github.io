@@ -324,7 +324,12 @@ a.cert-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2p
 .grid.contact-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 
 .link-card {
-  display: block;
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  column-gap: 14px;
+  row-gap: 4px;
+  align-items: start;
+  align-content: start;
   text-decoration: none;
   color: var(--text);
   border: 1px solid var(--line);
@@ -333,8 +338,10 @@ a.cert-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2p
   padding: 16px 18px;
 }
 .link-card:hover, .link-card:focus { border-color: var(--accent); text-decoration: none; }
-.link-card .k { display: block; font-size: 15px; color: var(--muted); margin-bottom: 4px; }
-.link-card .v { display: block; font-size: 15px; color: var(--text); word-break: break-word; }
+.link-card .ico { grid-column: 1; grid-row: 1; align-self: center; display: flex; align-items: center; height: 24px; color: var(--accent); }
+.link-card .ico svg { width: 18px; height: 18px; display: block; fill: currentColor; }
+.link-card .k { grid-column: 2; grid-row: 1; display: block; font-size: 15px; color: var(--muted); margin-bottom: 0; }
+.link-card .v { grid-column: 2; grid-row: 2; display: block; font-size: 15px; color: var(--text); word-break: break-word; }
 
 /* ---------- footer ---------- */
 
@@ -467,6 +474,7 @@ figure.shot figcaption { padding: 10px 12px; font-size: 15px; color: var(--muted
   .nav, .skip, .cursor, .term-bar { display: none; }
   .term, .lab, .card, .link-card, figure.shot { border-color: #999; background: #fff; box-shadow: none; }
   .role, .lab-path, h2 .sig, .facts .k, dl.manifest dt, .link-card .k { color: #0a5c40; }
+  .link-card .ico { color: #0a5c40; }
   .meta, .section-note, .cert-date, footer, .steps p, .tool-list span { color: #333; }
   a { color: #0a5c40; }
 }
