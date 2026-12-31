@@ -263,6 +263,9 @@ dl.manifest dd:last-child { margin-bottom: 0; }
 .tree { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 40px; }
 .tree-dir { font-size: 1.05rem; color: var(--accent); margin: 0 0 10px; }
 .tree-dir .slash { color: var(--muted); }
+
+/* air between the certificates and coursework groups in the training section */
+#certificates .wrap > h3.tree-dir + ul.certs + h3.tree-dir { margin-top: 26px; }
 .tree-items {
   list-style: none; margin: 0; padding: 0 0 0 6px;
   border-left: 1px dashed var(--line-2);
